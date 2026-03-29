@@ -1,0 +1,22 @@
+
+EJERCICIO 9:
+ ¿Qué ventajas/desventajas crees que tiene CSV, writeObject y XML?
+
+Ventajas:
+    CSV:
+        Esta escrito en lenguaje humano por lo que es facil para la 
+        lectura por un humano, es muy facil de editarlo con hojas de calculo por ejemplo
+    writeObject:
+        Es facil de usar y al no estar en lenguaje humano es mas 
+        eficiente para la maquina
+    XML:
+       Esta escrito en lenguaje humano por lo que es facil para la 
+       lectura por un humano a diferencia de el csv este puede guardar las jerarquias de los atributos
+Desventajas:
+    CSV:
+        No incluye informacion sobre la estructura o jerarquia de los datos.
+    writeObject:
+        Es imposible para la interpretacion humana y depende de la version 
+        de java este tambien tiene problemas
+    XML:
+        Es el menos eficiente de todos

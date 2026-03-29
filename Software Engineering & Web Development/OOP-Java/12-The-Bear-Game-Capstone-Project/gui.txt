@@ -1,0 +1,17 @@
+Gui:
+
+initComponents(); //que se inicien todos los componentes
+pack();//que se adapten a la forma
+panelJuego.removeAll();//Boore todo lo que haya en el panel
+botones = new JButton[xDim][yDim];//Crea una matriz de botones
+panelJuego.setLayout( new GridLayout(xDim, yDim)); ///Establece el diseño del panel
+final JButton b = new JButton();// Crea un nuevo botón
+b.setActionCommand(x + "," + y);//Establece un comando de acción para el botón, que en este caso es una cadena que representa la posición del botón en la matriz
+b.addActionListener(this);// Agrega un ActionListener
+botones[x][y] = b
+panelJuego.add(b);//Agrega el botón al panel panelJuego
+yourOsosText.setText//Estabece ese texto en la etiqueta
+button.setEnabled(true)//Hace que el boton este disponible para clicar
+button.setForeground(Color.red)//Establece la parte de la letra en rojo
+button.setBackground(Color.red);//Establece de ese color todo el contorno del boton
+.setVisible(true)//Hace que el boton este o no este visible

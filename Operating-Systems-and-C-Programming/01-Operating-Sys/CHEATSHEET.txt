@@ -1,0 +1,199 @@
+//copia pegar
+//INCLUDES
+#include <sys/msg.h> // colas de mensajes
+#include <stdbool.h> //booleanos
+#include <sys/types.h> // ftok
+#include <sys/wait.h> //wait()
+#include <sys/stat.h> // cambiar cosas del fd P3
+#include <stdio.h> //entrada y salida estandar
+#include <unistd.h> // fork exec...
+#include <stdlib.h> //funciones estandar
+#include <sys/ipc.h> //para claves IPC
+#include <signal.h> //señales
+#include <ctype.h> //tipo de caracteres isdigit()
+#include <sys/sem.h> // semaforos
+#include <sys/shm.h> // memoria compartida
+#include <fcntl.h> // nobloqueantes
+#include <string.h> // string mitico
+
+
+-----------------------------------------------------------//main basico
+//argc empieza en 1 argv[0] guarda el nombre del programa
+int main(int argc, char* argv[]){
+    clave = atoi(argv[1]);
+    key_t key;
+    key = ftok("/tmp/",clave);
+    signal(SIGINT,signalHandler);
+
+    int pid = fork();
+    if (pid == -1){
+        printf("Error en la creacion del programa logger.\n");
+        exit(EXIT_FAILURE);
+    }
+    if (pid == 0){
+    }
+    else{//padre
+
+    }
+
+}
+
+------------------------------------------------------------//void basico
+void signalHandler(int signum) {
+    kill(0, SIGINT);
+    while (waitpid(-1, NULL, WNOHANG) > 0);
+    semctl(semID, 0,  IPC_RMID);
+    shmctl(shmid, IPC_RMID, NULL);
+    msgctl(msgID, IPC_RMID, NULL);
+    close(fdFifo);
+    unlink(nombreFIFO);
+    exit(0);
+}
+//Ecplicacion void
+void signalHandler(int signum) {
+    kill(0, SIGINT);//sigint a sus hijos
+    while (waitpid(-1, NULL, WNOHANG) > 0);// espera hasta que los hijos finalicen
+    semctl(semID, 0,  IPC_RMID);// borra semaforo en posicion 0
+    shmctl(shmid, IPC_RMID, NULL);//borra zona de memoria
+    msgctl(msgID, IPC_RMID, NULL); //borrar cola de mensaj
+    close(fdFifo);// cierra fifo
+    unlink(nombreFIFO); // borra fifo de los archivos
+    exit(0);
+}
+-------------------------------------------------//Redirige entrada
+Fdtxt = open(NombreTxt,O_RDONLY);
+if(Fdtxt == -1){
+    perror("ERROR AL ABRIR EL ARCHIVO\n");
+    exit(EXIT_FAILURE);
+}
+dup2(Fdtxt,0);// en vez de 0 se puede poner STDIN_FILENO
+close(Fdtxt);
+----------------------------------------------------//Redirige salida
+FdTxT = open(argv[1], O_WRONLY | O_CREAT | O_TRUNC, 0666);//por si no exsiste el txt lo crea y si exsiste y tiene cosas escritas lo limpia y escribe encima
+if(FdTxT == -1){
+    perror("ERROR AL ABRIR EL ARCHIVO\n");
+    exit(EXIT_FAILURE);
+}
+dup2(FdTxT, 1);//en vez de 1 se puede poner STDOUT_FILENO
+close(FdTxt)
+----------------------------------------------------------------//INICIOS USUALES
+#####################INI fork###########################
+pid = fork();
+if(pid == -1){
+    perror("ERROR AL CREAR LOS HIJOS\n");
+    exit(EXIT_FAILURE);
+}
+
+#####################CREA CLAVE###########################
+key = ftok("/tmp/",69);
+if(key == -1){
+    perror("ERROR AL GENERAR LA CLAVE\n");
+    exit(EXIT_FAILURE);
+}
+#####################ABRIR FICHERO###########################
+Fdtxt = open(NombreTxt,O_RDONLY, O_WRONLY, O_RDWR);//elige lectura escritura o ambas
+if(Fdtxt == -1){
+    perror("ERROR AL ABRIR EL ARCHIVO\n");
+    exit(EXIT_FAILURE);
+}
+
+#####################INI SEMAFORO###########################
+semID = semget(key,1 , IPC_CREAT | 0666);//el uno es cuantos semaforos kieres si ya E el sem lo ultimo pon un 0
+if (semID == -1){
+    printf("Error en la creacion del grupo semaforico.\n");
+    exit(EXIT_FAILURE);
+}
+#####################INI MEMCOMPARTIDA###########################
+shmid = shmget(key, sizeof(int)*tamano, IPC_CREAT | 0666);
+if (shmid == -1) {
+    perror("Error en shmget");
+    exit(EXIT_FAILURE);
+}
+#####################INI COLAS DE MSG###########################
+idMsg = msgget(key, 0666 | IPC_CREAT);
+if(idMsg == -1){
+    perror("ERROR AL CREAR LA COLA\n");
+    exit(EXIT_FAILURE);
+}
+
+
+
+TAMBIEN PUEDE DAR ERROR AL ESCRIBIR O LEER
+if(write(FdFifo,mensaje,strlen(mensaje)*sizeof(char)) == -1){
+    printf("ERROR AL TRATAR DE ESCRIBIR EN EL FIFO.\n");
+    exit(EXIT_FAILURE);
+}
+if(read(FdFifo,mensaje,strlen(mensaje)*sizeof(char)) == -1){
+        printf("ERROR AL TRATAR DE ESCRIBIR EN EL FIFO.\n");
+        exit(EXIT_FAILURE);
+}
+
+
+
+------------------------------------------------------------//FIFOS
+mkfifo("nombreFIFO",0666);
+fdFifo = open("fifoej2AB", O_RDONLY); O_WRONLY O_RDWR
+write (fdFifo, mensaje, sizeof(mensaje)* char); read es con el array [0]
+pa noblock mira en los de la P3
+close(fdFifo)
+
+-----------------------------------------------------------//SEMAFOROS
+struct sembuf operacion;//struct declarado ya en la include de los semaforos
+operacion.sem_num = 0;// numero del semaforo al k se accede
+operacion.sem_op = -1;//operacion cerrar en este caso
+operacion.sem_flg = 0;
+
+semID = semget(clave,1 , IPC_CREAT|0666);
+if (semID == -1){
+    printf("Error en la creacion del grupo semaforico.\n");
+    exit(EXIT_FAILURE);
+}
+semctl(semID, 0, SETVAL, 0); //inicializar
+inicializar a 0 rojo a 1 verde
+
+semop(semID, &operacion, 1);
+semctl(semID, 0(numero del semaforo q se borra),  IPC_RMID);
+IPC_RMID borrar cosas
+SETVAL poner cosas a un valor
+GETVAL pillar el valor actual
+
+
+----------------------------------------------------//ZONAS DE MEMORIA
+shmid = shmget(clave, sizeof(int)*tamano, IPC_CREAT | 0666); //crear
+entero = (int *)shmat(shmid,NULL,0);// vicnular
+shmdt(entero);// desvincular en programas donde no la borras
+shmctl(shmid, IPC_RMID, NULL);// borrar
+
+-----------------------------------------------------------//SEÑALES
+//mirar señales en el whola pag 8 o apuntes cortos pag 38
+signal (SIGINT, signalHandler);
+kill(pid, SIGINT);
+
+--------------------------------------------------------//HIJOS Y PID
+fork();
+getpid(); devuelve tu pid
+getppid(); devuelve pid del padr
+
+wait(NULL); espera a to kisqui
+
+execvp(array[0], array) //y este puede ser array["ls", ..., ...., NULL]
+execl("./programa.c", "messi.txt", ..., NULL)// pones directamente to
+
+
+--------------------------------------------------//COLAS DE MENSAJES
+typedef struct mensaje{//ejeplo de struct lo unico obligatorio es el long
+    long tipo;
+    int prio;
+    int niv;
+    pid_t pid;
+    char nombre[100];
+}Mensaje;
+msgID = msgget(clave, 0666 | IPC_CREAT);// crear
+if(idMensaje == -1){
+    perror("ERROR AL CREAR LA COLA\n");
+    exit(EXIT_FAILURE);
+}
+msgsnd(msgID, &message, sizeof(Mensaje) - sizeof(long), 0);// encolar
+msgrcv(msgID, &message, sizeof(Mensaje) - sizeof(long), 1, 0)// desencolar
+el 1 del penultimo del msgrcv es el tipo de mensaje, entero = concreto 0 = cualquiera mtype
+msgctl(msgID, IPC_RMID, NULL); //borrar

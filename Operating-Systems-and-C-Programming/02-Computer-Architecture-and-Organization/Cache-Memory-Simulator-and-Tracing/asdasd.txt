@@ -1,0 +1,2 @@
+gcc -o SimuladorCache SimuladorCache.c -lm
+gcc -o creaTraza creaTraza.c -lm

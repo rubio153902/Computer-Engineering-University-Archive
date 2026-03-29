@@ -1,0 +1,10 @@
+
+EJERCICIO 10:
+    ¿Cómo son writeObject y XStream capaces de funcionar con cualquier objeto sin
+    conocer sus atributos de antemano? Es decir, ¿cómo pueden listar y acceder a sus atributos en
+    tiempo de ejecución? Empieza por R...
+
+Reflexión:
+    WriteObject y XStream son capaces de funcionar con cualquier objeto sin conocer sus atributos gracias a la reflexión.
+    La reflexión en Java proporciona una serie de clases, 
+    que permiten a un programa obtener información sobre clases, interfaces, campos y métodos en tiempo de ejecución.

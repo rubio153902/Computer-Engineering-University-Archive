@@ -1,0 +1,58 @@
+REQUISITOS PRACTICA 6:
+Historias de usuarios.
+
+1)PVP Correctos
+Como administrador de GreenGarden
+quiero que el pvp  de los tres cortacesped que comercializa sean correctos
+para evitar malentendidos y desconfianza al tener que corregir el
+presupuesto con posterioridad
+
+Criterio de aceptacion A:
+       -Dado Un motor cortacesped modelo
+Costacesped Básico, los ajustes de cc del motor a 65cc, tipo de
+cuchilla doble de 17cm y capacidad de la cesta de 30l
+        -Cuando se calula el PvP para el modelo especifico
+        -Entonces se le propone al cliente un precio de 1070€
+
+Criterio de aceptacion B:
+        -Dado Un motor cortacesped modelo
+Costacesped Plus, los ajustes de cc del motor a 80cc, tipo de
+cuchilla doble filo de 19cm y capacidad de la cesta 56l
+        -Cuando se calula el PvP para el modelo especifico
+        -Entonces se le propone al cliente un precio 2640€
+
+Criterio de aceptacion C:
+        -Dado Un motor cortacesped modelo
+Costacesped Premium, los ajustes de cc del motor 73cc, tipo de
+cuchilla triple filo de 19cm y capacidad de la cesta 48l
+        -Cuando se calula el PvP para el modelo especifico
+        -Entonces se le propone al cliente un precio de 4200€
+
+
+2)Entrar en el software de Greengarden
+Como cliente de GreenGarden
+quiero poder acceder a la web utilizando mi usuario y contraseña
+para poder realizar un pedido
+
+Criterio de aceptacion A:
+        -Dado un usuario y contraseña que posea un correo
+electronico asociado.
+        -Cuando inicie sesion
+        -Entonces se le muestra una pantalla para poder elegir y
+configurar cada componente del cortacesped
+Criterio de aceptacion B:
+        -Dado un usuario y contraseña que no posea un correo
+electronico asociado.
+        -Cuando inicie sesion
+        -Entonces se le muestra una pantalla donde le pida que
+añada un correo asociado y pueda añadir una empresa a la que trabaje
+
+3)Vacio de pedido al cerrar sin realizar un pedido
+Como cliente de GreenGarden
+quiero una vez dentro de la web que al abandonar la tienda sin realizar un pedido se vacie
+para que no se queden datos guardados innecesarios en la web
+Criterio de aceptacion A:
+        -Dado un usuario que haya iniciado el proceso de
+configuracion de el modelo de cortacesped
+        -Cuando abandone la tienda antes de realizar un pedido
+        -Entonces se vaciaran los datos de los campos rellenados.

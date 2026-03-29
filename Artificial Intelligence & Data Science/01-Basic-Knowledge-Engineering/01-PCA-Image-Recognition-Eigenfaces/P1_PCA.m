@@ -1,0 +1,17 @@
+disp("Clasificacion binaria entre la clase “0” y clase “5”.")
+disp(main(0, 5))
+disp("Clasificacion binaria entre la clase “1” y clase “7”.")
+disp(main(1, 7))
+disp("Clasificacion binaria entre la clase “2” y clase “7”.")
+disp(main(2, 7))
+disp("Clasificacion binaria entre la clase “4” y clase “9”.")
+disp(main(4, 9))
+disp("Clasificacion binaria entre todas las clases. 100 imagenes")
+disp(main2(0.8,0.2,100))
+disp("Clasificacion binaria entre todas las clases. 200 imagenes")
+disp(main2(0.8,0.2,200))
+disp("Clasificacion binaria entre todas las letras. 1000 imagenes")
+disp(main3(1000))
+
+% dataset = load(emnist-letters.mat)
+% dataset = dataset.dataset

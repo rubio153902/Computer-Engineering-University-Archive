@@ -1,0 +1,26 @@
+- Tabla Animal:
+o Puedes consultar la can􀆟dad de animales de cada 􀆟po con un COUNT
+o Puedes consultar que las vacas y ovejas se u􀆟lizan para producción láctea y
+carne, que en la base de datos se nombra como: ambas
+o Puedes consultar el peso medio de cada 􀆟po de animal
+Puedes añadir,borrar un animal
+- Tabla Trabajador:
+o Puedes consultar el 􀆟po de contrato y el turno de un trabajador
+o Puedes consultar los trabajadores con un sueldo superior o inferior a X€
+o Puedes consultar el sueldo medio, mínimo y máximo
+Puedes ver cuantos trabajadores menores de 25 años tienes
+Puedes consultar el numero de voluntarios
+Se puede eliminar un trabajador 
+- Tabla M_Instalacion:
+o Puedes ver que un trabajador puede tener más de una labor
+o Puedes ver todos los trabajadores que trabajan en una labor
+o Puedes ver todos los trabajadores que trabajan en un lugar
+- Tabla M_Animal:
+o Puedes ver que un trabajador puede tener más de una labor
+o Puedes ver todos los trabajadores que trabajan con un 􀆟po de animal
+o Puedes ver todos los trabajadores que trabajan en una labor
+- Tabla GranjaEscuela:
+o Puedes ver las veces que ha venido un colegio con la función COUNT
+o Puedes ver que día fue el que mas y el dia que menos alumnos visitaron la granja
+o Puedes ver la media de visitantes por mes en una granja con la función AVG
+o Puedes ver las veces que ha trabajado un trabajador con un colegio con la función COUNT

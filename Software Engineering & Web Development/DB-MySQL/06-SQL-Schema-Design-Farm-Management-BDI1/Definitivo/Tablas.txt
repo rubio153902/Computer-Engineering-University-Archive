@@ -1,0 +1,57 @@
+CREATE TABLE Animal(
+    CodAnimal VARCHAR(6),
+    Tipo_Animal VARCHAR(20) NOT NULL,
+    Producción VARCHAR(6) NOT NULL,
+    Peso NUMBER(4),
+    Fecha_llegada DATE NOT NULL,
+    Fecha_salida DATE,
+CONSTRAINT PK_Animal PRIMARY KEY (CodAnimal),
+CONSTRAINT CH_Produccion CHECK (PRODUCCION IN(‘CARNE’, ‘LACTEA’, ‘AMBAS’),
+CONSTRAINT CH_Fecha CHECK (Fecha_llegada <= Fecha_salida OR Fecha_Salida IS NULL)
+);
+CREATE TABLE Trabajador(
+	CodTrabajador VARCHAR(6),
+	Nombre VARCHAR(20),
+	Apellido1 VARCHAR(20),
+	Apellido2 VARCHAR(20),
+	Edad NUMBER(2),
+	Sueldo NUMBER(5),
+	Tipo_Contrato VARCHAR(1),
+	Turno VARCHAR(6),
+CONSTRAINT PK_Trabajador PRIMARY KEY(CodTrabajador),
+CONSTAINT CH_Edad CHECK (Edad >= 18),
+CONSTAINT CH_Contrato CHECK (Tipo_Contrato IN(‘F’, ‘T’, ‘I’, ‘V’)),
+CONSTAINT CH_Turno CHECK (Turno IN (‘MAÑANA’, ‘TARDE’, ‘NOCHE’))
+);
+CREATE TABLE GranjaEscuela(
+	Fecha DATE,
+	CodTrabajador VARCHAR(6),
+	Lugar VARCHAR(20) NOT NULL,
+	Colegio VARCHAR(20) NOT NULL,
+	Cantidad VARCHAR(3) NOT NULL,
+CONSTRAINT PK_GranjaEscuela PRIMARY KEY(Fecha),
+CONSTRAINT FK_Trabajador FOREIGN KEY (CodTrabajador) REFERENCES Trabajador (CodTrabajador),
+CONSTRAINT CH_Can􀆟dad CHECK (Can􀆟dad <= 150)
+);
+CREATE TABLE GranjaEscuela_Trabajador(
+	CodTrabajador VARCHAR(6),
+	Fecha DATE,
+CONSTRAINT PK_GETrabajador PRIMARY KEY(CodTrabajador, Fecha),
+CONSTRAINT FK_Trabajador FOREIGN KEY (CodTrabajador) REFERENCES Trabajador (CodTrabajador),
+CONSTRAINT FK_Trabajador FOREIGN KEY (Fecha) REFERENCES GranjaEscuela (Fecha)
+);
+CREATE TABLE M_ANIMAL (
+	CodTrabajador VARCHAR(6),
+	Labor VARCHAR(50),
+	Tipo_Animal VARCHAR(20),
+CONSTRAINT PK_MAnimal PRIMARY KEY (CodTrabajador, Labor),
+CONSTRAINT FK_Trabajador FOREIGN KEY (CodTrabajador) REFERENCES Trabajador (CodTrabajador),
+CONSTRAINT FK_Animal FOREIGN KEY (Tipo_Animal) REFERENCES Animal (Tipo_Animal)
+);
+CREATE TABLE M_Instalacion (
+	CodTrabajador VARCHAR(6),
+	Labor VARCHAR(50),
+	Lugar VARCHAR(20),
+CONSTRAINT PK_MInstalacion PRIMARY KEY (CodTrabajador, Labor),
+CONSTRAINT FK_Trabajador FOREIGN KEY (CodTrabajador) REFERENCES Trabajador (CodTrabajador)
+);

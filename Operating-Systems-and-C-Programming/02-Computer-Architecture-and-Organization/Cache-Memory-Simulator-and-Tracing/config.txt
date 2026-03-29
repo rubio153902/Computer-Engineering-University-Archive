@@ -1,0 +1,4 @@
+Tcache: 8192
+Tlinea: 64
+Asociatividad: 2
+Victim: 3
